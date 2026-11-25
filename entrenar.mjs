@@ -91,7 +91,7 @@ async function consultarGroq(apiKey, tema) {
 }
 
 async function consultarGoogle(apiKey, tema) {
-  const modelos = ['gemini-3.8-flash', 'gemini-3.8-flash-lite', 'gemma-3-27b-it'];
+const modelos = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.8-flash', 'gemma-4'];
   for (const model of modelos) {
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
