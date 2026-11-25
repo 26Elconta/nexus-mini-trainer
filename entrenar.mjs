@@ -95,14 +95,19 @@ async function consultarGroq(apiKey, tema) {
 
 async function consultarGoogle(apiKey, tema) {
   const modelos = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const esVertexExpress = apiKey.startsWith('AQ.');
+
   for (const model of modelos) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = esVertexExpress
+        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+        : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: construirPrompt(tema) }] }],
+          contents: [{ role: 'user', parts: [{ text: construirPrompt(tema) }] }],
           generationConfig: { temperature: 0.75, maxOutputTokens: 1800 }
         })
       });
@@ -140,7 +145,6 @@ async function main() {
     }
   };
 
-  // Mezclamos temas para que cada ejecución cubra áreas distintas
   const temasMezclados = [...TEMAS].sort(() => Math.random() - 0.5);
   let idxTema = 0;
 
@@ -165,7 +169,6 @@ async function main() {
     return;
   }
 
-  // Subida incremental (POST crea un ID único sin tocar datos anteriores)
   const lotePayload = {
     t: Date.now(),
     origen: 'github-actions',
