@@ -1,0 +1,26 @@
+name: Entrenamiento 24/7 Nexus Mini
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  entrenar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ejecutar robot entrenador
+        env:
+          FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
+          ROOM_ID: ${{ secrets.ROOM_ID }}
+          GROQ_KEYS: ${{ secrets.GROQ_KEYS }}
+          GOOGLE_KEYS: ${{ secrets.GOOGLE_KEYS }}
+        run: node entrenar.mjs
