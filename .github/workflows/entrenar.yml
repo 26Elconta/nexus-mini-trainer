@@ -1,15 +1,16 @@
-name: Nexus Mini · Entrenamiento 24/7 + Latido
+name: Nexus Mini · Entrenamiento + Respaldo en Repo
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
+  # Pausado temporalmente hasta el 1 de diciembre para no gastar cuotas de API ni Firebase:
+  # schedule:
+  #   - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  entrenar-y-latir:
+  entrenar-y-respaldar:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
@@ -20,14 +21,18 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Ejecutar ronda de entrenamiento y subir a Firebase
+      - name: Ejecutar ronda de entrenamiento (Firebase o respaldo en repo)
         env:
           GROQ_KEYS: ${{ secrets.GROQ_KEYS }}
           GOOGLE_KEYS: ${{ secrets.GOOGLE_KEYS }}
           FIREBASE_URL: https://nexus-ia-base-de-datos-default-rtdb.firebaseio.com
           FIREBASE_SALA: sala-4yey7i5p0p03
         run: |
+          mkdir -p lotes_pendientes
           node -e '
+          const fs = require("fs");
+          const path = require("path");
+
           const raw = `${process.env.GROQ_KEYS || ""}\n${process.env.GOOGLE_KEYS || ""}`;
           const keys = [...new Set(
             raw
@@ -108,6 +113,13 @@ jobs:
             return null;
           }
 
+          function guardarEnRepo(loteObj) {
+            const nombreArchivo = `lote_${Date.now()}.json`;
+            const ruta = path.join("lotes_pendientes", nombreArchivo);
+            fs.writeFileSync(ruta, JSON.stringify(loteObj, null, 2), "utf8");
+            console.log(`💾 Firebase no disponible; guardado en repositorio: ${ruta}`);
+          }
+
           (async () => {
             const resp = await generar();
             if (!resp) {
@@ -127,28 +139,41 @@ jobs:
 
             if (arr.length === 0) process.exit(0);
 
+            const loteObj = {
+              t: Date.now(),
+              tema,
+              origen: `github-actions (${resp.fuente})`,
+              cantidad: arr.length,
+              items: arr
+            };
+
             const url = `${process.env.FIREBASE_URL}/nexus_mini/${encodeURIComponent(process.env.FIREBASE_SALA)}/nube_lotes.json`;
-            const resFb = await fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                t: Date.now(),
-                origen: `github-actions-24-7 (${resp.fuente})`,
-                cantidad: arr.length,
-                items: arr
-              })
-            });
-            console.log(`✅ Subidos ${arr.length} conocimientos (${tema}) vía ${resp.fuente} -> HTTP ${resFb.status}`);
+            try {
+              const resFb = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(loteObj)
+              });
+              if (resFb.ok) {
+                console.log(`✅ Subidos ${arr.length} conocimientos (${tema}) vía ${resp.fuente} -> HTTP ${resFb.status}`);
+              } else {
+                console.log(`⚠️ Firebase respondió HTTP ${resFb.status}. Guardando respaldo en repo...`);
+                guardarEnRepo(loteObj);
+              }
+            } catch (err) {
+              console.log(`⚠️ Error de red con Firebase (${err.message}). Guardando respaldo en repo...`);
+              guardarEnRepo(loteObj);
+            }
           })();
           '
 
-      - name: Dejar señal de vida (evita pausa de 60 días)
+      - name: Guardar latido y lotes pendientes en el repositorio
         run: |
           echo "Último latido activo: $(date -u '+%Y-%m-%d %H:%M:%S UTC')" > latido.txt
           git config user.name "Nexus Mini Bot"
           git config user.email "nexus-bot@users.noreply.github.com"
-          git add latido.txt
+          git add latido.txt lotes_pendientes/
           if ! git diff --cached --quiet; then
-            git commit -m "💓 Señal de vida automática 24/7"
+            git commit -m "💓 Latido y respaldo de entrenamiento"
             git push
           fi
