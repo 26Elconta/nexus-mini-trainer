@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Ejecutar ronda de entrenamiento (Firebase o respaldo en repo)
+      - name: Ejecutar ronda de entrenamiento y drenar pendientes desde el 1 de dic
         env:
           GROQ_KEYS: ${{ secrets.GROQ_KEYS }}
           GOOGLE_KEYS: ${{ secrets.GOOGLE_KEYS }}
@@ -41,11 +41,6 @@ jobs:
               .map(k => k.trim().replace(/^["\x27]|["\x27]$/g, ""))
               .filter(k => k.length >= 15)
           )];
-
-          if (keys.length === 0) {
-            console.log("⚠️ No se encontraron claves en GROQ_KEYS ni GOOGLE_KEYS.");
-            process.exit(0);
-          }
 
           const groq = keys.filter(k => k.startsWith("gsk_")).map(key => ({ provider: "groq", key }));
           const google = keys.filter(k => !k.startsWith("gsk_")).map(key => ({ provider: "google", key }));
@@ -70,7 +65,19 @@ jobs:
           const GOOGLE_MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemma-4"];
           const GROQ_MODELOS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
 
+          const fbUrl = `${process.env.FIREBASE_URL}/nexus_mini/${encodeURIComponent(process.env.FIREBASE_SALA)}/nube_lotes.json`;
+
+          async function subirAFirebase(loteObj) {
+            const resFb = await fetch(fbUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(loteObj)
+            });
+            return resFb.ok ? resFb.status : null;
+          }
+
           async function generar() {
+            if (pool.length === 0) return null;
             const offset = Math.floor(Math.random() * pool.length);
             for (let i = 0; i < pool.length; i++) {
               const item = pool[(offset + i) % pool.length];
@@ -119,50 +126,83 @@ jobs:
             console.log(`💾 Firebase no disponible; guardado en repositorio: ${ruta}`);
           }
 
+          async function drenarPendientesDeAPoco(maxPorCorrida = 3) {
+            // Activo a partir del 1 de diciembre de 2026 (UTC)
+            const inicioDiciembreUtc = Date.parse("2026-12-01T00:00:00Z");
+            if (Date.now() < inicioDiciembreUtc) {
+              console.log("⏳ Drenado automático de pendientes programado para empezar el 1 de diciembre.");
+              return;
+            }
+
+            const archivos = fs.readdirSync("lotes_pendientes")
+              .filter(f => f.endsWith(".json"))
+              .sort();
+
+            if (archivos.length === 0) {
+              console.log("📭 No hay lotes pendientes por subir.");
+              return;
+            }
+
+            const aSubir = archivos.slice(0, maxPorCorrida);
+            console.log(`📤 Subiendo de a poco ${aSubir.length} de ${archivos.length} lotes pendientes...`);
+
+            for (const archivo of aSubir) {
+              const ruta = path.join("lotes_pendientes", archivo);
+              try {
+                const contenido = JSON.parse(fs.readFileSync(ruta, "utf8"));
+                const statusOk = await subirAFirebase(contenido);
+                if (statusOk) {
+                  fs.unlinkSync(ruta);
+                  console.log(`✅ Subido y eliminado de pendientes: ${archivo} (HTTP ${statusOk})`);
+                } else {
+                  console.log(`⚠️ Firebase aún no acepta ${archivo}; se mantiene en pendientes.`);
+                  break;
+                }
+              } catch (err) {
+                console.log(`⚠️ Error al procesar ${archivo}: ${err.message}`);
+                break;
+              }
+              await new Promise(r => setTimeout(r, 1500));
+            }
+          }
+
           (async () => {
             const resp = await generar();
             if (!resp) {
-              console.log("⚠️ Ninguna clave respondió en esta ejecución.");
-              process.exit(0);
-            }
-            const limpio = resp.txt.replace(/```json/gi, "").replace(/```/g, "").trim();
-            const ini = limpio.indexOf("[");
-            const fin = limpio.lastIndexOf("]");
-            if (ini === -1 || fin <= ini) {
-              console.log("⚠️ Respuesta sin JSON válido.");
-              process.exit(0);
-            }
-            const arr = JSON.parse(limpio.slice(ini, fin + 1))
-              .filter(it => it && it.q && it.a)
-              .map(it => ({ q: String(it.q).trim(), a: String(it.a).trim() }));
+              console.log("⚠️ Ninguna clave respondió o no hay claves configuradas.");
+            } else {
+              const limpio = resp.txt.replace(/```json/gi, "").replace(/```/g, "").trim();
+              const ini = limpio.indexOf("[");
+              const fin = limpio.lastIndexOf("]");
+              if (ini !== -1 && fin > ini) {
+                const arr = JSON.parse(limpio.slice(ini, fin + 1))
+                  .filter(it => it && it.q && it.a)
+                  .map(it => ({ q: String(it.q).trim(), a: String(it.a).trim() }));
 
-            if (arr.length === 0) process.exit(0);
-
-            const loteObj = {
-              t: Date.now(),
-              tema,
-              origen: `github-actions (${resp.fuente})`,
-              cantidad: arr.length,
-              items: arr
-            };
-
-            const url = `${process.env.FIREBASE_URL}/nexus_mini/${encodeURIComponent(process.env.FIREBASE_SALA)}/nube_lotes.json`;
-            try {
-              const resFb = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(loteObj)
-              });
-              if (resFb.ok) {
-                console.log(`✅ Subidos ${arr.length} conocimientos (${tema}) vía ${resp.fuente} -> HTTP ${resFb.status}`);
-              } else {
-                console.log(`⚠️ Firebase respondió HTTP ${resFb.status}. Guardando respaldo en repo...`);
-                guardarEnRepo(loteObj);
+                if (arr.length > 0) {
+                  const loteObj = {
+                    t: Date.now(),
+                    tema,
+                    origen: `github-actions (${resp.fuente})`,
+                    cantidad: arr.length,
+                    items: arr
+                  };
+                  try {
+                    const statusOk = await subirAFirebase(loteObj);
+                    if (statusOk) {
+                      console.log(`✅ Subidos ${arr.length} conocimientos (${tema}) vía ${resp.fuente} -> HTTP ${statusOk}`);
+                    } else {
+                      guardarEnRepo(loteObj);
+                    }
+                  } catch (err) {
+                    console.log(`⚠️ Error de red con Firebase (${err.message}). Guardando respaldo en repo...`);
+                    guardarEnRepo(loteObj);
+                  }
+                }
               }
-            } catch (err) {
-              console.log(`⚠️ Error de red con Firebase (${err.message}). Guardando respaldo en repo...`);
-              guardarEnRepo(loteObj);
             }
+
+            await drenarPendientesDeAPoco(3);
           })();
           '
 
