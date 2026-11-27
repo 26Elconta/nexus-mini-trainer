@@ -1,9 +1,8 @@
-name: Nexus Mini · Entrenamiento + Respaldo en Repo
+name: Nexus Mini · Entrenamiento Automático + Respaldo en Repo
 
 on:
-  # Pausado temporalmente hasta el 1 de diciembre para no gastar cuotas de API ni Firebase:
-  # schedule:
-  #   - cron: '*/30 * * * *'
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
