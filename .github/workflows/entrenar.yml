@@ -20,11 +20,12 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Entrenar conocimientos, drenar pendientes y entrenar Red Neuronal 300N
+      - name: Entrenar conocimientos, rotar bases Firebase y entrenar Red Neuronal 300N
         env:
           GROQ_KEYS: ${{ secrets.GROQ_KEYS }}
           GOOGLE_KEYS: ${{ secrets.GOOGLE_KEYS }}
-          FIREBASE_URL: https://nexus-ia-base-de-datos-default-rtdb.firebaseio.com
+          FIREBASE_URL_1: https://nexus-ia-base-de-datos-default-rtdb.firebaseio.com
+          FIREBASE_URL_2: https://nexusia-respaldo-default-rtdb.firebaseio.com
           FIREBASE_SALA: sala-4yey7i5p0p03
         run: |
           mkdir -p lotes_pendientes
@@ -32,9 +33,6 @@ jobs:
           const fs = require("fs");
           const path = require("path");
 
-          // -------------------------------------------------------------------
-          // 1. UTILIDADES Y PARSEO DE CLAVES API
-          // -------------------------------------------------------------------
           function normalizar(str) {
             return String(str || "")
               .toLowerCase()
@@ -78,17 +76,40 @@ jobs:
           const tema = temas[Math.floor(Math.random() * temas.length)];
           const prompt = `Generá 10 pares de pregunta y respuesta en español sobre "${tema}". Devolvé ÚNICAMENTE un array JSON válido sin texto extra: [{"q":"...","a":"..."}]`;
 
-          const GOOGLE_MODELOS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemma-4"];
-          const GROQ_MODELOS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
-          const fbUrl = `${process.env.FIREBASE_URL}/nexus_mini/${encodeURIComponent(process.env.FIREBASE_SALA)}/nube_lotes.json`;
+          const GOOGLE_MODELOS = [
+            "gemini-2.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemma-3-27b-it"
+          ];
+          const GROQ_MODELOS = [
+            "llama-3.3-70b-versatile",
+            "llama-3.1-8b-instant"
+          ];
 
-          async function subirAFirebase(loteObj) {
-            const resFb = await fetch(fbUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(loteObj)
-            });
-            return resFb.ok ? resFb.status : null;
+          const basesFirebase = [process.env.FIREBASE_URL_1, process.env.FIREBASE_URL_2]
+            .map(u => String(u || "").trim().replace(/\/+$/, ""))
+            .filter(u => u.startsWith("https://"));
+
+          async function subirAFirebaseConRespaldo(loteObj) {
+            for (let i = 0; i < basesFirebase.length; i++) {
+              const baseUrl = basesFirebase[i];
+              const fbUrl = `${baseUrl}/nexus_mini/${encodeURIComponent(process.env.FIREBASE_SALA)}/nube_lotes.json`;
+              try {
+                const resFb = await fetch(fbUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(loteObj)
+                });
+                if (resFb.ok) {
+                  return { status: resFb.status, baseNum: i + 1 };
+                }
+                console.log(`⚠️ Base Firebase #${i + 1} respondió HTTP ${resFb.status}, probando siguiente...`);
+              } catch (err) {
+                console.log(`⚠️ Error en Base Firebase #${i + 1}: ${err.message}`);
+              }
+            }
+            return null;
           }
 
           async function generar() {
@@ -138,41 +159,33 @@ jobs:
             const nombreArchivo = `lote_${Date.now()}.json`;
             const ruta = path.join("lotes_pendientes", nombreArchivo);
             fs.writeFileSync(ruta, JSON.stringify(loteObj, null, 2), "utf8");
-            console.log(`💾 Firebase no disponible; guardado en repositorio: ${ruta}`);
+            console.log(`💾 Ninguna base Firebase disponible; guardado en repositorio: ${ruta}`);
           }
 
-          async function drenarPendientesDeAPoco(maxPorCorrida = 3) {
-            const inicioDiciembreUtc = Date.parse("2026-12-01T00:00:00Z");
-            if (Date.now() < inicioDiciembreUtc) {
-              console.log("⏳ Drenado automático de pendientes programado para el 1 de diciembre.");
-              return;
-            }
+          async function drenarPendientesDeAPoco(maxPorCorrida = 4) {
             const archivos = fs.readdirSync("lotes_pendientes").filter(f => f.endsWith(".json")).sort();
             if (archivos.length === 0) return;
 
             const aSubir = archivos.slice(0, maxPorCorrida);
-            console.log(`📤 Subiendo de a poco ${aSubir.length} de ${archivos.length} lotes pendientes...`);
+            console.log(`📤 Subiendo ${aSubir.length} de ${archivos.length} lotes pendientes a la base disponible...`);
             for (const archivo of aSubir) {
               const ruta = path.join("lotes_pendientes", archivo);
               try {
                 const contenido = JSON.parse(fs.readFileSync(ruta, "utf8"));
-                const statusOk = await subirAFirebase(contenido);
-                if (statusOk) {
+                const ok = await subirAFirebaseConRespaldo(contenido);
+                if (ok) {
                   fs.unlinkSync(ruta);
-                  console.log(`✅ Subido y eliminado de pendientes: ${archivo} (HTTP ${statusOk})`);
+                  console.log(`✅ Subido a Base #${ok.baseNum} y eliminado de pendientes: ${archivo} (HTTP ${ok.status})`);
                 } else {
                   break;
                 }
               } catch {
                 break;
               }
-              await new Promise(r => setTimeout(r, 1200));
+              await new Promise(r => setTimeout(r, 1000));
             }
           }
 
-          // -------------------------------------------------------------------
-          // 2. RED NEURONAL PROFUNDA (128 -> 96 -> 64 -> 12) EN SERVIDOR
-          // -------------------------------------------------------------------
           function entrenarRedNeuronalNube(nuevosItems) {
             const D_IN = 128, D_H1 = 96, D_H2 = 64, D_OUT = 12;
             const corpusFile = "corpus_red.json";
@@ -183,7 +196,6 @@ jobs:
               try { corpus = JSON.parse(fs.readFileSync(corpusFile, "utf8")); } catch {}
             }
 
-            // Absorber también lo que haya en lotes_pendientes/ para enriquecer el corpus
             const archivosPend = fs.readdirSync("lotes_pendientes").filter(f => f.endsWith(".json"));
             const extraItems = [...nuevosItems];
             for (const f of archivosPend) {
@@ -202,23 +214,17 @@ jobs:
               corpus.push({ q: String(it.q).trim(), a: String(it.a).trim() });
             }
 
-            // Mantener los últimos 1.500 ejemplos en corpus_red.json para mantener el repo ligero
             if (corpus.length > 1500) corpus = corpus.slice(-1500);
             fs.writeFileSync(corpusFile, JSON.stringify(corpus), "utf8");
 
-            const W1 = new Float32Array(D_IN * D_H1);
-            const b1 = new Float32Array(D_H1);
-            const W2 = new Float32Array(D_H1 * D_H2);
-            const b2 = new Float32Array(D_H2);
-            const W3 = new Float32Array(D_H2 * D_OUT);
-            const b3 = new Float32Array(D_OUT);
-
+            const W1 = new Float32Array(D_IN * D_H1), b1 = new Float32Array(D_H1);
+            const W2 = new Float32Array(D_H1 * D_H2), b2 = new Float32Array(D_H2);
+            const W3 = new Float32Array(D_H2 * D_OUT), b3 = new Float32Array(D_OUT);
             const vW1 = new Float32Array(W1.length), vb1 = new Float32Array(b1.length);
             const vW2 = new Float32Array(W2.length), vb2 = new Float32Array(b2.length);
             const vW3 = new Float32Array(W3.length), vb3 = new Float32Array(b3.length);
 
-            let epocas = 0;
-            let cargado = false;
+            let epocas = 0, cargado = false;
             if (fs.existsSync(pesosFile)) {
               try {
                 const prev = JSON.parse(fs.readFileSync(pesosFile, "utf8"));
@@ -237,9 +243,7 @@ jobs:
                 const lim = Math.sqrt(6 / (fi + fo));
                 for (let i = 0; i < arr.length; i++) arr[i] = (Math.random() * 2 - 1) * lim;
               };
-              init(W1, D_IN, D_H1);
-              init(W2, D_H1, D_H2);
-              init(W3, D_H2, D_OUT);
+              init(W1, D_IN, D_H1); init(W2, D_H1, D_H2); init(W3, D_H2, D_OUT);
               b1.fill(0.01);
             }
 
@@ -315,11 +319,9 @@ jobs:
             const z2 = new Float32Array(D_H2), a2 = new Float32Array(D_H2);
             const z3 = new Float32Array(D_OUT), a3 = new Float32Array(D_OUT);
             const d3 = new Float32Array(D_OUT), d2 = new Float32Array(D_H2), d1 = new Float32Array(D_H1);
-
             const lr = 0.035, momentum = 0.78;
             let lossFinal = 0;
 
-            // 20 épocas gratuitas en CPU de GitHub Actions por ejecución
             for (let ep = 0; ep < 20; ep++) {
               for (let i = muestras.length - 1; i > 0; i--) {
                 const r = Math.floor(Math.random() * (i + 1));
@@ -331,31 +333,26 @@ jobs:
                 for (let j = 0; j < D_H1; j++) {
                   let s = b1[j], off = j * D_IN;
                   for (let i = 0; i < D_IN; i++) s += a0[i] * W1[off + i];
-                  z1[j] = s;
-                  a1[j] = s > 0 ? s : 0.05 * s;
+                  z1[j] = s; a1[j] = s > 0 ? s : 0.05 * s;
                 }
                 for (let j = 0; j < D_H2; j++) {
                   let s = b2[j], off = j * D_H1;
                   for (let i = 0; i < D_H1; i++) s += a1[i] * W2[off + i];
-                  z2[j] = s;
-                  a2[j] = Math.tanh(Math.max(-18, Math.min(18, s)));
+                  z2[j] = s; a2[j] = Math.tanh(Math.max(-18, Math.min(18, s)));
                 }
                 let maxZ = -Infinity;
                 for (let k = 0; k < D_OUT; k++) {
                   let s = b3[k], off = k * D_H2;
                   for (let i = 0; i < D_H2; i++) s += a2[i] * W3[off + i];
-                  z3[k] = s;
-                  if (s > maxZ) maxZ = s;
+                  z3[k] = s; if (s > maxZ) maxZ = s;
                 }
                 let sumExp = 0;
                 for (let k = 0; k < D_OUT; k++) {
                   const e = Math.exp(Math.max(-25, Math.min(25, z3[k] - maxZ)));
-                  a3[k] = e;
-                  sumExp += e;
+                  a3[k] = e; sumExp += e;
                 }
                 const inv = 1 / (sumExp || 1);
                 for (let k = 0; k < D_OUT; k++) a3[k] *= inv;
-
                 sumaLoss += -Math.log(Math.max(1e-7, a3[m.idx]));
 
                 for (let k = 0; k < D_OUT; k++) d3[k] = a3[k] - (k === m.idx ? 1 : 0);
@@ -411,7 +408,7 @@ jobs:
               W3: redondear(W3), b3: redondear(b3)
             }), "utf8");
 
-            console.log(`🧠 Red Neuronal entrenada en la nube: Época ${epocas} · Loss ${lossFinal.toFixed(4)} (${corpus.length} muestras).`);
+            console.log(`🧠 Red Neuronal entrenada: Época ${epocas} · Loss ${lossFinal.toFixed(4)} (${corpus.length} muestras).`);
           }
 
           (async () => {
@@ -435,14 +432,10 @@ jobs:
                     cantidad: arr.length,
                     items: arr
                   };
-                  try {
-                    const statusOk = await subirAFirebase(loteObj);
-                    if (statusOk) {
-                      console.log(`✅ Subidos ${arr.length} conocimientos (${tema}) vía ${resp.fuente}`);
-                    } else {
-                      guardarEnRepo(loteObj);
-                    }
-                  } catch {
+                  const ok = await subirAFirebaseConRespaldo(loteObj);
+                  if (ok) {
+                    console.log(`✅ Subidos ${arr.length} conocimientos a Base Firebase #${ok.baseNum} vía ${resp.fuente}`);
+                  } else {
                     guardarEnRepo(loteObj);
                   }
                 }
@@ -450,7 +443,7 @@ jobs:
             }
 
             entrenarRedNeuronalNube(nuevosItems);
-            await drenarPendientesDeAPoco(3);
+            await drenarPendientesDeAPoco(4);
           })();
           '
 
@@ -462,5 +455,6 @@ jobs:
           git add latido.txt lotes_pendientes/ corpus_red.json pesos_red.json
           if ! git diff --cached --quiet; then
             git commit -m "💓 Latido, respaldo y entrenamiento Red Neuronal 24/7"
+            git pull --rebase
             git push
           fi
