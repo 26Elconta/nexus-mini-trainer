@@ -1,0 +1,48 @@
+{
+  "t": 1798575616819,
+  "tema": "conversación natural y expresiones en español",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Qué significa la expresión 'estar por las nubes'?",
+      "a": "Se utiliza para indicar que el precio de algo es extremadamente caro o alto."
+    },
+    {
+      "q": "¿Cómo se puede pedir la cuenta en un restaurante de forma coloquial en España?",
+      "a": "Se suele decir: '¿Me cobra, por favor?' o 'La cuenta, cuando pueda'."
+    },
+    {
+      "q": "¿Qué quiere decir la frase 'tomar el pelo'?",
+      "a": "Significa bromear con alguien, engañarle de forma amistosa o tomarle el pelo."
+    },
+    {
+      "q": "¿Cuál es la diferencia entre 'tú' y 'usted' en una conversación natural?",
+      "a": "'Tú' se usa para situaciones informales, con amigos o familiares, mientras que 'usted' se emplea para mostrar respeto o en contextos formales."
+    },
+    {
+      "q": "¿Qué significa cuando alguien dice 'costar un ojo de la cara'?",
+      "a": "Significa que algo es muy costoso o requiere un gasto de dinero muy elevado."
+    },
+    {
+      "q": "¿Cómo se saluda informalmente a un amigo en España?",
+      "a": "Se suele decir '¿Qué pasa?', '¿Qué tal?' o '¿Cómo va todo?'."
+    },
+    {
+      "q": "¿Qué expresa la frase 'no hay de qué'?",
+      "a": "Es una respuesta común y amable para decir 'de nada' cuando alguien te da las gracias."
+    },
+    {
+      "q": "¿Qué significa la expresión 'irse por las ramas'?",
+      "a": "Significa desviarse del tema principal en una conversación en lugar de ir directo al grano."
+    },
+    {
+      "q": "¿Cómo se puede decir 'tengo mucho sueño' usando una expresión coloquial?",
+      "a": "Se puede decir 'me caigo de sueño' o 'estoy muerto de sueño'."
+    },
+    {
+      "q": "¿Qué significa la frase 'ponerse las pilas'?",
+      "a": "Significa empezar a actuar con energía, esfuerzo o mayor rapidez para hacer algo."
+    }
+  ]
+}
