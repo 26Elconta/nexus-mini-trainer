@@ -1,0 +1,48 @@
+{
+  "t": 1798546263701,
+  "tema": "conversación natural y expresiones en español",
+  "origen": "github-actions (Google/gemini-3.1-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Qué significa la expresión 'estar hecho polvo'?",
+      "a": "Significa estar extremadamente cansado o agotado físicamente."
+    },
+    {
+      "q": "¿Cómo responderías a '¿Qué tal?' en una situación informal?",
+      "a": "Puedes decir 'Todo bien, ¿y tú?' o 'Ahí vamos, tirando'."
+    },
+    {
+      "q": "¿Qué quiere decir alguien cuando te dice 'no tiene ni pies ni cabeza'?",
+      "a": "Se utiliza para decir que algo no tiene sentido o que no es lógico."
+    },
+    {
+      "q": "¿Qué significa la frase 'echar una mano'?",
+      "a": "Significa ayudar a alguien con alguna tarea o problema."
+    },
+    {
+      "q": "¿Cómo se dice de forma natural cuando alguien está muy feliz?",
+      "a": "Puedes decir que 'está más contento que unas castañuelas' o 'está dando saltos de alegría'."
+    },
+    {
+      "q": "¿Qué significa la expresión 'irse por las ramas'?",
+      "a": "Significa empezar a hablar de cosas que no son importantes o que no vienen al caso para evitar el tema principal."
+    },
+    {
+      "q": "¿Cómo pedirías educadamente que alguien repita algo que no entendiste?",
+      "a": "Puedes decir 'Perdona, ¿podrías repetir eso, por favor?' o '¿Cómo has dicho?'."
+    },
+    {
+      "q": "¿Qué quiere decir la expresión 'tomar el pelo'?",
+      "a": "Significa burlarse de alguien o intentar engañarlo de broma."
+    },
+    {
+      "q": "¿Cómo puedes cerrar una conversación de manera natural?",
+      "a": "Puedes decir 'Bueno, me tengo que ir, ha sido un placer hablar contigo' o 'Bueno, hablamos luego'."
+    },
+    {
+      "q": "¿Qué significa cuando alguien dice 'ponerme las pilas'?",
+      "a": "Significa empezar a esforzarse o trabajar con más energía para hacer algo."
+    }
+  ]
+}
