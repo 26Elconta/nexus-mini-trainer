@@ -1,0 +1,48 @@
+{
+  "t": 1798664038711,
+  "tema": "conversación natural y expresiones en español",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Qué significa la expresión 'estar por las nubes' en una conversación cotidiana?",
+      "a": "Significa que el precio de algo es extremadamente alto o muy caro."
+    },
+    {
+      "q": "¿Cómo se puede responder de forma natural a la pregunta '¿Qué tal el fin de semana?'",
+      "a": "Se puede responder con 'Bastante bien, tranquilo' o '¡Genial, no paré en todo el fin de semana!'."
+    },
+    {
+      "q": "¿Qué quiere decir la frase 'dar en el clavo' cuando alguien habla?",
+      "a": "Significa acertar exactamente en la solución o en la causa de un problema."
+    },
+    {
+      "q": "En una charla informal, ¿qué equivalente se usa para decir 'entiendo' o 'de acuerdo'?",
+      "a": "Se suelen usar expresiones como 'Dale', 'Vale', 'Claro' o 'Entendido'."
+    },
+    {
+      "q": "¿Qué significa la expresión 'echar una mano' a alguien?",
+      "a": "Significa ayudar a alguien en una tarea o situación difícil."
+    },
+    {
+      "q": "¿Cómo se puede pedir educadamente a alguien que hable un poco más despacio en español?",
+      "a": "Se puede decir: '¿Podrías hablar un poco más despacio, por favor?' o '¿Me lo repites más lento?'."
+    },
+    {
+      "q": "¿Qué quiere decir la frase hecha 'costar un ojo de la cara'?",
+      "a": "Se utiliza para indicar que algo es sumamente costoso."
+    },
+    {
+      "q": "¿Cuál es una forma natural de cambiar de tema en medio de una conversación?",
+      "a": "Se puede usar frases como 'A propósito...', 'Por cierto...' o 'Cambiando de tema...'."
+    },
+    {
+      "q": "¿Qué significa la expresión 'tomar el pelo' a alguien?",
+      "a": "Significa bromear con alguien, engañarle de forma amistosa o gastarle una broma."
+    },
+    {
+      "q": "¿Cómo se despide alguien de forma coloquial al final de una charla?",
+      "a": "Se suele decir 'Nos vemos', 'Chao', 'Hasta luego' o 'Cuídate'."
+    }
+  ]
+}
