@@ -1,0 +1,48 @@
+{
+  "t": 1798619468460,
+  "tema": "cultura general y curiosidades científicas",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es el animal terrestre más rápido del mundo?",
+      "a": "El guepardo, capaz de alcanzar velocidades de hasta 100-120 km/h en carreras cortas."
+    },
+    {
+      "q": "¿En qué año llegó el ser humano por primera vez a la Luna?",
+      "a": "En 1969, durante la misión Apolo 11."
+    },
+    {
+      "q": "¿Cuál es el órgano más grande del cuerpo humano?",
+      "a": "La piel."
+    },
+    {
+      "q": "¿Qué gas abunda más en la atmósfera de la Tierra?",
+      "a": "El nitrógeno, que representa aproximadamente el 78%."
+    },
+    {
+      "q": "¿Cuál es el río más largo del mundo?",
+      "a": "El río Amazonas, según las mediciones geográficas más recientes."
+    },
+    {
+      "q": "¿Cuántos corazones tiene un pulpo?",
+      "a": "Tiene tres corazones."
+    },
+    {
+      "q": "¿Quién pintó La última cena?",
+      "a": "Leonardo da Vinci."
+    },
+    {
+      "q": "¿A qué velocidad viaja la luz en el vacío?",
+      "a": "Aproximadamente a 300,000 kilómetros por segundo."
+    },
+    {
+      "q": "¿Cuál es el país más pequeño del mundo en términos de superficie?",
+      "a": "La Ciudad del Vaticano."
+    },
+    {
+      "q": "¿Qué planeta del sistema solar es conocido como el 'planeta rojo'?",
+      "a": "Marte."
+    }
+  ]
+}
