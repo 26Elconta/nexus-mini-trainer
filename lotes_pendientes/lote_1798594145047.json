@@ -1,0 +1,48 @@
+{
+  "t": 1798594144741,
+  "tema": "conversación natural y expresiones en español",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Qué significa la expresión 'estar por las nubes' en una conversación cotidiana?",
+      "a": "Significa que el precio de algo es extremadamente alto o muy caro."
+    },
+    {
+      "q": "¿Cómo se puede responder de forma natural a la pregunta '¿Qué tal el fin de semana?'",
+      "a": "Se puede responder con 'Bastante bien, tranquilo' o '¡Genial! Fui a visitar a unos amigos'."
+    },
+    {
+      "q": "¿Qué frase se utiliza comúnmente en español para cambiar de tema en una charla informal?",
+      "a": "Se suele usar 'A propósito...' o 'Por cierto...'."
+    },
+    {
+      "q": "¿Qué quiere decir la expresión 'costar un ojo de la cara'?",
+      "a": "Se usa para indicar que algo es sumamente costoso."
+    },
+    {
+      "q": "En una conversación amistosa, ¿qué significa la respuesta corta '¡Qué va!'?",
+      "a": "Significa incredulidad o negación enfática, equivalente a '¡Imposible!' o '¡Qué va a ser!'."
+    },
+    {
+      "q": "¿Cuál es una forma natural de pedirle a alguien que hable más despacio en español?",
+      "a": "Puedes decir: '¿Podrías hablar un poco más lento, por favor?' o 'Un poco más despacio, por favor'."
+    },
+    {
+      "q": "¿Qué significa la frase idiomática 'tomar el pelo'?",
+      "a": "Significa bromear con alguien, engañarlo amistosamente o vacilarlo."
+    },
+    {
+      "q": "¿Cómo se suele terminar una charla informal de despedida deseando bienestar?",
+      "a": "Se dice 'Cuídate mucho' o 'Nos vemos pronto'."
+    },
+    {
+      "q": "¿Qué quiere decir cuando alguien responde 'Me da igual' en una charla?",
+      "a": "Significa que le es indiferente o que no tiene preferencia entre las opciones dadas."
+    },
+    {
+      "q": "¿Qué expresión se usa para indicar que estás de acuerdo con la opinión de otra persona?",
+      "a": "Se puede decir '¡Totalmente de acuerdo!' o 'Diste en el clavo'."
+    }
+  ]
+}
