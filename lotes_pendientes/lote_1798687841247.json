@@ -1,0 +1,48 @@
+{
+  "t": 1798687840958,
+  "tema": "conversación natural y expresiones en español",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cómo se suele responder de forma natural a la pregunta '¿Qué tal?' en España?",
+      "a": "Se puede responder con 'Todo bien', 'Ahí vamos' o 'Tirando'."
+    },
+    {
+      "q": "¿Qué significa la expresión coloquial 'Estar en las nubes'?",
+      "a": "Significa estar distraído, pensando en otra cosa y sin prestar atención a lo que ocurre alrededor."
+    },
+    {
+      "q": "¿Cuál es una forma común de decir 'adiós' de manera informal entre amigos?",
+      "a": "Se suele decir 'Venga, nos vemos', 'Chao' o 'Hasta luego'."
+    },
+    {
+      "q": "¿Qué se quiere decir cuando alguien afirma que algo le importa 'un pepino'?",
+      "a": "Significa que no le importa en absoluto; es algo totalmente irrelevante para esa persona."
+    },
+    {
+      "q": "¿Cómo se pide permiso educadamente para interrumpir a alguien en una conversación?",
+      "a": "Se puede decir 'Perdona que te interrumpa' o 'Disculpa una pregunta'."
+    },
+    {
+      "q": "¿Qué significa la frase hecha 'Costar un ojo de la cara'?",
+      "a": "Significa que algo es extremadamente caro."
+    },
+    {
+      "q": "¿Qué expresión se utiliza para mostrar total acuerdo con lo que otra persona acaba de decir?",
+      "a": "Se suele decir '¡Totalmente!', '¡Qué razón tienes!' o 'Eso es'."
+    },
+    {
+      "q": "¿Qué significa la expresión 'Estar como un pez en el agua'?",
+      "a": "Indica que alguien se siente muy cómodo, a gusto y adaptado en un lugar o situación determinada."
+    },
+    {
+      "q": "¿Cómo se puede expresar sorpresa o incredulidad de forma coloquial en español?",
+      "a": "Se puede decir '¡No me digas!', '¿En serio?' o '¡No me lo puedo creer!'."
+    },
+    {
+      "q": "¿Qué significa la frase 'Tomar el pelo' a alguien?",
+      "a": "Significa gastarle una broma a alguien, engañarle de forma amistosa o burlarse levemente."
+    }
+  ]
+}
