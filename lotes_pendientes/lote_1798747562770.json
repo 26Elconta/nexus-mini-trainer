@@ -1,0 +1,48 @@
+{
+  "t": 1798747562490,
+  "tema": "cultura general y curiosidades científicas",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es el animal terrestre más rápido del mundo?",
+      "a": "El guepardo, capaz de alcanzar velocidades de hasta 100-120 km/h."
+    },
+    {
+      "q": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+      "a": "Tiene 206 huesos."
+    },
+    {
+      "q": "¿Cuál es el elemento químico más abundante en el universo?",
+      "a": "El hidrógeno."
+    },
+    {
+      "q": "¿Qué planeta del sistema solar es conocido como el 'planeta rojo'?",
+      "a": "Marte."
+    },
+    {
+      "q": "¿En qué año llegó el ser humano a la Luna por primera vez?",
+      "a": "En 1969, con la misión Apolo 11."
+    },
+    {
+      "q": "¿Cuál es la velocidad de la luz en el vacío?",
+      "a": "Aproximadamente 300,000 kilómetros por segundo."
+    },
+    {
+      "q": "¿Qué órgano del cuerpo humano consume más energía?",
+      "a": "El cerebro, que consume alrededor del 20% de la energía del cuerpo."
+    },
+    {
+      "q": "¿Cuál es el océano más grande de la Tierra?",
+      "a": "El Océano Pacífico."
+    },
+    {
+      "q": "¿Quién formuló la teoría de la relatividad general?",
+      "a": "Albert Einstein."
+    },
+    {
+      "q": "¿Cuántos corazones tiene un pulpo?",
+      "a": "Tiene tres corazones."
+    }
+  ]
+}
