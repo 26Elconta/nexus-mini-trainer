@@ -1,0 +1,48 @@
+{
+  "t": 1798826406150,
+  "tema": "ciencia, física y astronomía",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es la velocidad de la luz en el vacío?",
+      "a": "Aproximadamente 300,000 kilómetros por segundo."
+    },
+    {
+      "q": "¿Quién propuso la teoría de la relatividad general?",
+      "a": "Albert Einstein."
+    },
+    {
+      "q": "¿Cómo se llama la galaxia más cercana a la Vía Láctea?",
+      "a": "Andrómeda."
+    },
+    {
+      "q": "¿Qué partícula subatómica tiene carga eléctrica negativa?",
+      "a": "El electrón."
+    },
+    {
+      "q": "¿Cuál es el planeta más caliente del sistema solar?",
+      "a": "Venus."
+    },
+    {
+      "q": "¿Qué fuerza fundamental mantiene unidos a los quarks para formar protones y neutrones?",
+      "a": "La fuerza nuclear fuerte."
+    },
+    {
+      "q": "¿Cómo se denomina al punto de no retorno de un agujero negro?",
+      "a": "Horizonte de sucesos."
+    },
+    {
+      "q": "¿Cuál es el elemento químico más abundante en el universo?",
+      "a": "El hidrógeno."
+    },
+    {
+      "q": "¿Qué ley de la física establece que a toda acción siempre se opone una reacción igual y contraria?",
+      "a": "La tercera ley de Newton."
+    },
+    {
+      "q": "¿Qué unidad de medida se utiliza para expresar distancias astronómicas basadas en el tiempo que tarda la luz en un año?",
+      "a": "El año luz."
+    }
+  ]
+}
