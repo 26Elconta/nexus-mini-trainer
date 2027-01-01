@@ -1,0 +1,48 @@
+{
+  "t": 1798795888202,
+  "tema": "cultura general y curiosidades científicas",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es el animal terrestre más rápido del mundo?",
+      "a": "El chita o guepardo, capaz de alcanzar velocidades de hasta 100-120 km/h en carreras cortas."
+    },
+    {
+      "q": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+      "a": "Tiene 206 huesos, aunque al nacer tenemos alrededor de 270 que se van fusionando durante el crecimiento."
+    },
+    {
+      "q": "¿Cuál es el elemento químico más abundante en el universo?",
+      "a": "El hidrógeno, que constituye aproximadamente el 75% de la materia elemental del universo."
+    },
+    {
+      "q": "¿En qué año llegó el ser humano a la Luna por primera vez?",
+      "a": "En 1969, durante la misión Apolo 11 de la NASA."
+    },
+    {
+      "q": "¿Cuál es la única parte del cuerpo humano que no puede repararse a sí misma?",
+      "a": "El esmalte dental, ya que no contiene células vivas."
+    },
+    {
+      "q": "¿Qué gas es responsable del efecto invernadero natural que mantiene la Tierra templada?",
+      "a": "El vapor de agua, seguido por el dióxido de carbono y el metano."
+    },
+    {
+      "q": "¿Cuántos corazones tiene un pulpo?",
+      "a": "Tiene tres corazones: dos bombean sangre a las branquias y uno al resto del cuerpo."
+    },
+    {
+      "q": "¿Cuál es la velocidad de la luz en el vacío?",
+      "a": "Aproximadamente 300,000 kilómetros por segundo."
+    },
+    {
+      "q": "¿Qué país tiene la mayor cantidad de islas en todo el mundo?",
+      "a": "Suecia, con más de 260,000 islas."
+    },
+    {
+      "q": "¿Cuál es el océano más grande de la Tierra?",
+      "a": "El Océano Pacífico, que cubre un área mayor que todas las masas terrestres del planeta juntas."
+    }
+  ]
+}
