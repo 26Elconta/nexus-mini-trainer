@@ -1,0 +1,48 @@
+{
+  "t": 1798846170934,
+  "tema": "cultura general y curiosidades científicas",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es el animal terrestre más rápido del mundo?",
+      "a": "El chita o guepardo, capaz de alcanzar velocidades de hasta 100-120 km/h en carreras cortas."
+    },
+    {
+      "q": "¿Qué elemento químico tiene el símbolo 'Au' en la tabla periódica?",
+      "a": "El oro, cuyo nombre proviene del latín 'aurum'."
+    },
+    {
+      "q": "¿Cuál es el órgano más grande del cuerpo humano?",
+      "a": "La piel."
+    },
+    {
+      "q": "¿En qué año llegó el ser humano a la Luna por primera vez?",
+      "a": "En 1969, durante la misión Apolo 11."
+    },
+    {
+      "q": "¿Cuántos corazones tiene un pulpo?",
+      "a": "Tiene tres corazones; dos bombean sangre a las branquias y uno al resto del cuerpo."
+    },
+    {
+      "q": "¿Cuál es el planeta más caliente del sistema solar?",
+      "a": "Venus, debido a su densa atmósfera de dióxido de carbono que genera un potente efecto invernadero."
+    },
+    {
+      "q": "¿Qué gas abunda más en la atmósfera de la Tierra?",
+      "a": "El nitrógeno, que representa aproximadamente el 78% de la atmósfera."
+    },
+    {
+      "q": "¿Quién formuló la teoría de la relatividad general?",
+      "a": "Albert Einstein, en el año 1915."
+    },
+    {
+      "q": "¿Cuál es el océano más grande de la Tierra?",
+      "a": "El Océano Pacífico."
+    },
+    {
+      "q": "¿Cuánto tarda la luz del Sol en llegar a la Tierra?",
+      "a": "Aproximadamente 8 minutos y 20 segundos."
+    }
+  ]
+}
