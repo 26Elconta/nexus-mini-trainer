@@ -1,0 +1,48 @@
+{
+  "t": 1798888441073,
+  "tema": "historia y geografía mundial",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es el río más largo del mundo?",
+      "a": "El río Nilo (aunque algunos estudios recientes sugieren que podría ser el Amazonas)."
+    },
+    {
+      "q": "¿En qué año cayó el Imperio Romano de Occidente?",
+      "a": "En el año 476 d. C."
+    },
+    {
+      "q": "¿Cuál es la capital de Australia?",
+      "a": "Canberra"
+    },
+    {
+      "q": "¿Qué civilización construyó la ciudad de Machu Picchu?",
+      "a": "La civilización inca"
+    },
+    {
+      "q": "¿En qué país se encuentra el desierto de Atacama?",
+      "a": "En Chile"
+    },
+    {
+      "q": "¿Quién fue el líder de la Revolución Rusa de 1917?",
+      "a": "Vladimir Lenin"
+    },
+    {
+      "q": "¿Cuál es el país más grande del mundo por superficie?",
+      "a": "Rusia"
+    },
+    {
+      "q": "¿En qué año comenzó la Primera Guerra Mundial?",
+      "a": "En 1914"
+    },
+    {
+      "q": "¿Qué estrecho separa a los continentes de Asia y América?",
+      "a": "El estrecho de Bering"
+    },
+    {
+      "q": "¿Qué muralla defensiva fue construida en la antigua China para protegerse de invasiones?",
+      "a": "La Gran Muralla China"
+    }
+  ]
+}
