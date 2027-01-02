@@ -1,0 +1,48 @@
+{
+  "t": 1798861206943,
+  "tema": "cultura general y curiosidades científicas",
+  "origen": "github-actions (Google/gemini-3.5-flash-lite)",
+  "cantidad": 10,
+  "items": [
+    {
+      "q": "¿Cuál es el animal terrestre más rápido del mundo?",
+      "a": "El guepardo."
+    },
+    {
+      "q": "¿Cuántos corazones tiene un pulpo?",
+      "a": "Tres."
+    },
+    {
+      "q": "¿En qué año llegó el ser humano a la Luna por primera vez?",
+      "a": "En 1969."
+    },
+    {
+      "q": "¿Cuál es el elemento químico más abundante en el universo?",
+      "a": "El hidrógeno."
+    },
+    {
+      "q": "¿Qué planeta del sistema solar es conocido como el planeta rojo?",
+      "a": "Marte."
+    },
+    {
+      "q": "¿Cuál es el océano más grande de la Tierra?",
+      "a": "El océano Pacífico."
+    },
+    {
+      "q": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+      "a": "206."
+    },
+    {
+      "q": "¿Qué gas absorben las plantas principalmente durante la fotosíntesis?",
+      "a": "Dióxido de carbono."
+    },
+    {
+      "q": "¿Quién pintó la famosa obra 'La última cena'?",
+      "a": "Leonardo da Vinci."
+    },
+    {
+      "q": "¿A qué velocidad viaja la luz en el vacío?",
+      "a": "Aproximadamente 300,000 kilómetros por segundo."
+    }
+  ]
+}
